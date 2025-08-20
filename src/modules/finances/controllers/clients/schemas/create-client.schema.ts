@@ -1,7 +1,7 @@
 import z from "zod";
 import { clientSchema } from "./client.schema";
 
-export const createClientRequestSchema = z.object({
+export const createClientRequestBodySchema = z.object({
   name: z.string({ message: "invalid_name" }),
   email: z.email({ message: "invalid_email" }),
 });

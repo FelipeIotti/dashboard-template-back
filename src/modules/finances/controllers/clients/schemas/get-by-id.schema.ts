@@ -1,7 +1,7 @@
 import z from "zod";
 import { clientSchema } from "./client.schema";
 
-export const getByIdRequestSchema = z.object({
+export const getByIdRequestParamsSchema = z.object({
   id: z.uuid({ message: "invalid_id" }),
 });
 

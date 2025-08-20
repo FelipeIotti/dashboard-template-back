@@ -1,3 +1,4 @@
+import { AppError } from "@/shared/errors/app-error";
 import { makeClient } from "@/tests/factories/make-client";
 import { InMemoryClientsRepository } from "@/tests/repositories/in-memory-answers-repository";
 import { CreateClientService } from "../create.service";
@@ -15,7 +16,15 @@ describe("Create Client", () => {
     const newClient = makeClient();
 
     const { client } = await sut.execute(newClient);
-    console.log(newClient, client);
+
     expect(client.id).toEqual(expect.any(String));
+  });
+
+  it("should not be able to create a client with existing email", async () => {
+    const newClient = makeClient();
+
+    await sut.execute(newClient);
+
+    await expect(sut.execute(newClient)).rejects.toBeInstanceOf(AppError);
   });
 });

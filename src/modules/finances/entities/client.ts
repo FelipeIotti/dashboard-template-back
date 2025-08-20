@@ -4,6 +4,9 @@ import { Optional } from "@/shared/types/optional";
 import { ClientDTO } from "../dtos/client-DTO";
 
 export class Client extends Entity<ClientDTO> {
+  get id(): UniqueEntityID {
+    return super.id;
+  }
   get name() {
     return this.props.name;
   }
@@ -21,7 +24,11 @@ export class Client extends Entity<ClientDTO> {
   }
 
   get data() {
-    return this.props;
+    const client = {
+      id: this.id.toValue(),
+      ...this.props,
+    };
+    return client;
   }
 
   private touch() {
@@ -29,24 +36,28 @@ export class Client extends Entity<ClientDTO> {
   }
 
   set name(name: string) {
-    this.name = name;
+    this.props.name = name;
     this.touch();
   }
 
   set email(email: string) {
-    this.email = email;
+    this.props.email = email;
     this.touch();
   }
 
-  static create(props: Optional<ClientDTO, "created_at">, id?: UniqueEntityID) {
-    const question = new Client(
+  static create(
+    props: Optional<ClientDTO, "created_at" | "updated_at">,
+    id?: UniqueEntityID
+  ) {
+    const client = new Client(
       {
         ...props,
+        updated_at: props.updated_at ?? null,
         created_at: props.created_at ?? new Date(),
       },
       id
     );
 
-    return question;
+    return client;
   }
 }

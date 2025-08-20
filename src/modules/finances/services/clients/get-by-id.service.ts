@@ -29,7 +29,7 @@ export class GetByIdService {
     }
 
     return {
-      client,
+      client: client.data,
     };
   }
 }

@@ -36,7 +36,7 @@ export class CreateClientService {
     const clientCreated = await this.clientsRepository.create(client);
 
     return {
-      client: clientCreated,
+      client: clientCreated.data,
     };
   }
 }

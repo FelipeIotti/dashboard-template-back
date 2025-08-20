@@ -18,8 +18,10 @@ export class ListClientService {
   }: ListClientServiceRequest): Promise<ListClientServiceResponse> {
     const clients = await this.clientsRepository.list(params);
 
+    const clientsFormatted = clients.map((client) => client.data);
+
     return {
-      clients,
+      clients: clientsFormatted,
     };
   }
 }
