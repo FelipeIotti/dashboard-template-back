@@ -1,0 +1,8 @@
+{
+  "validation_error": "Erro de validação",
+  "internal_error": "Erro no servidor interno",
+  "invalid_name": "Nome inválido",
+  "invalid_email": "E-mail inválido",
+  "client_created": "Cliente criado com sucesso!",
+  "client_email_already_exist": "Existe um cliente com esse email"
+}
