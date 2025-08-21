@@ -2,7 +2,7 @@ import { Client } from "@/modules/finances/entities/client";
 import { UniqueEntityID } from "@/shared/entities/unique-entity-id";
 import { prisma } from "@/shared/lib";
 import { PaginationParams } from "@/shared/types/pagination-params";
-import { ClientMapper } from "../client.mapper";
+import { ClientMapper } from "../clients.mapper";
 import { ClientsRepository } from "../clients.repository";
 
 export class PrismaClientsRepository implements ClientsRepository {

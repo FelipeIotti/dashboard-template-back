@@ -1,14 +1,14 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { PrismaClientsRepository } from "../../repositories/clients/prisma/prisma-clients.repository";
 import { GetByIdService } from "../../services/clients/get-by-id.service";
-import { getByIdRequestParamsSchema } from "./schemas/get-by-id.schema";
+import { getByIdClientRequestParamsSchema } from "./schemas/get-by-id-client.schema";
 
 export async function getByIdClientController(
   request: FastifyRequest,
   reply: FastifyReply
 ) {
   try {
-    const { id } = getByIdRequestParamsSchema.parse(request.params);
+    const { id } = getByIdClientRequestParamsSchema.parse(request.params);
 
     const clientsRepository = new PrismaClientsRepository();
     const getByIdService = new GetByIdService(clientsRepository);

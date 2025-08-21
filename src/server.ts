@@ -12,7 +12,9 @@ import {
 } from "fastify-type-provider-zod";
 import packageJson from "../package.json";
 import { env } from "./env";
-import { clientsRoutes } from "./modules/finances/controllers/clients/routes";
+import { authenticateRoutes } from "./modules/finances/controllers/authentication/routes";
+import { usersRoutes } from "./modules/finances/controllers/users/routes";
+import { verifyJwt } from "./modules/finances/middlewares/verify-jwt";
 import { errorHandler } from "./shared/errors/error-handler";
 
 export const app = fastify().withTypeProvider<ZodTypeProvider>();
@@ -58,8 +60,23 @@ app.register(fastifySwaggerUi, {
   routePrefix: "/documentation",
 });
 
-app.register(clientsRoutes);
+app.register(authenticateRoutes);
 
+app.register(
+  async (instance) => {
+    instance.addHook("onRequest", verifyJwt);
+    instance.register(usersRoutes);
+  },
+  { prefix: "/clients" }
+);
+
+app.register(
+  async (instance) => {
+    instance.addHook("onRequest", verifyJwt);
+    instance.register(usersRoutes);
+  },
+  { prefix: "/users" }
+);
 app
   .listen({
     host: "0.0.0.0",

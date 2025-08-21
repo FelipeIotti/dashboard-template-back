@@ -1,6 +1,5 @@
 import { UniqueEntityID } from "@/shared/entities/unique-entity-id";
 import { PaginationParams } from "@/shared/types/pagination-params";
-
 import { Client } from "../../entities/client";
 
 export interface ClientsRepository {

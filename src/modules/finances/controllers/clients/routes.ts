@@ -1,9 +1,9 @@
 import { FastifyInstance } from "fastify";
-import { createClientController } from "./create-client.controller";
-import { deleteClientController } from "./delete-client.controller";
-import { editClientController } from "./edit-client.controller";
-import { getByIdClientController } from "./get-by-id-client.controller";
-import { listClientController } from "./list-client.controller";
+import { createClientController } from "./create.controller";
+import { deleteClientController } from "./delete.controller";
+import { editClientController } from "./edit.controller";
+import { getByIdClientController } from "./get-by-id.controller";
+import { listClientController } from "./list.controller";
 import {
   createClientRequestBodySchema,
   createClientResponseSchema,
@@ -18,9 +18,9 @@ import {
   editClientResponseSchema,
 } from "./schemas/edit-client.schema";
 import {
-  getByIdRequestParamsSchema,
-  getByIdResponseSchema,
-} from "./schemas/get-by-id.schema";
+  getByIdClientRequestParamsSchema,
+  getByIdClientResponseSchema,
+} from "./schemas/get-by-id-client.schema";
 import {
   listClientsRequestQuerySchema,
   listClientsResponseSchema,
@@ -28,9 +28,8 @@ import {
 
 export async function clientsRoutes(app: FastifyInstance) {
   app.post(
-    "/clients",
+    "/",
     {
-      //onRequest: [verifyJwt],
       schema: {
         tags: ["Clients"],
         description: "Request to create clients",
@@ -43,9 +42,8 @@ export async function clientsRoutes(app: FastifyInstance) {
     createClientController
   );
   app.get(
-    "/clients",
+    "/",
     {
-      //onRequest: [verifyJwt],
       schema: {
         tags: ["Clients"],
         description: "Request to list clients",
@@ -58,24 +56,22 @@ export async function clientsRoutes(app: FastifyInstance) {
     listClientController
   );
   app.get(
-    "/clients/:id",
+    "/:id",
     {
-      //onRequest: [verifyJwt],
       schema: {
         tags: ["Clients"],
         description: "Request to get client by Id",
-        params: getByIdRequestParamsSchema,
+        params: getByIdClientRequestParamsSchema,
         response: {
-          200: getByIdResponseSchema.describe("Client founded"),
+          200: getByIdClientResponseSchema.describe("Client founded"),
         },
       },
     },
     getByIdClientController
   );
   app.put(
-    "/clients/:id",
+    "/:id",
     {
-      //onRequest: [verifyJwt],
       schema: {
         tags: ["Clients"],
         description: "Request to edit client by Id",
@@ -89,9 +85,8 @@ export async function clientsRoutes(app: FastifyInstance) {
     editClientController
   );
   app.delete(
-    "/clients/:id",
+    "/:id",
     {
-      //onRequest: [verifyJwt],
       schema: {
         tags: ["Clients"],
         description: "Request to delete by Id",
