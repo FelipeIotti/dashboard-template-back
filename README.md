@@ -1,26 +1,15 @@
-# App
+# back-io.template
 
-Dashboard template back.
+Template de API REST em **Fastify + TypeScript**, com Prisma e PostgreSQL.
 
-Documentação da aplicação : /document
-Link da aplicação: 
+A estrutura é modular por domínio — `modules/<domínio>/controllers/<recurso>/` — com um arquivo por operação (`create`, `edit`, `delete`, `list`, `get-by-id`), as rotas declaradas em `routes.ts` e o schema Zod do recurso ao lado, em `schemas/`. Cada controller faz uma coisa, e o roteamento não precisa ser lido para saber o que existe.
 
-## RFs (Requisitos funcionais)
+**O que já vem pronto**
 
-- [x] Deve ser possível criar, editar, deletar e listar clientes;
-- [ ] Deve ser possível realizar login;
-- [ ] ...
+- Autenticação JWT com refresh token em cookie, e hash de senha com bcrypt
+- Validação de entrada e saída com Zod, via `fastify-type-provider-zod` — o mesmo schema tipa o handler e documenta a rota
+- OpenAPI gerado a partir desses schemas, servido pelo Swagger UI
+- Internacionalização das mensagens de erro com `fastify-i18n`
+- CORS e cookies configurados
 
-
-## RNs (Regras de negócio)
-
-- [x] Apenas adms podem criar clientes;
-
-
-## RNFs (Requisitos não-funcionais)
-
-- [x] A senha do usuário precisa estar criptografada;
-- [x] Os dados da aplicação precisam estar persistidos em um banco PostgreSQL;
-- [x] Todas listas de dados precisam estar paginadas com 20 itens por página;
-- [x] O usuário deve ser identificado por um JWT (JSON Web Token);
-
+**Stack** — Fastify · TypeScript · Prisma · PostgreSQL · Zod · JWT · Swagger
